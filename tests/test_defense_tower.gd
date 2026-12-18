@@ -57,7 +57,7 @@ func _initialize() -> void:
 	var slot = slots.get_slots()[2]  # FrontSlot1 (x=640)
 	var data = slots.options[0]
 
-	ok(slots.options.size() == 1 and data.display_name == "방어탑", "건설 메뉴 = 방어탑 (임시 건물 교체)")
+	ok(data.display_name == "방어탑", "건설 메뉴 첫 번째 = 방어탑")
 	ok(slot.build(data), "방어탑 건설")
 	var tower = slot.building
 	var tower_health = tower.get_node("Health")

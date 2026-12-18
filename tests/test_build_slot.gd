@@ -58,7 +58,7 @@ func _initialize() -> void:
 	ok(slots.global_position == bf.get_base_position(), "BuildSlots가 기지 위치로 이동")
 	var xs: Array = list.map(func(s): return s.global_position.x)
 	ok(xs == [160.0, 320.0, 640.0, 800.0], "자리 x 좌표 = 기지 480 기준 ±160, ±320  %s" % [xs])
-	ok(list.all(func(s): return s.options.size() == 1), "모든 자리에 건물 목록 전달")
+	ok(slots.options.size() >= 1 and list.all(func(s): return s.options == slots.options), "모든 자리에 같은 건물 목록 전달 (%d종)" % slots.options.size())
 	ok(list.all(func(s): return s.get_collision_layer_value(4) and s.collision_mask == 0), "자리 = 레이어 4번(build_slots)")
 	ok(gm.state == gm.State.PREP and list.all(func(s): return s.is_enabled()), "PREP에서 건설 가능")
 
@@ -68,7 +68,7 @@ func _initialize() -> void:
 	await click(Vector2(320, 520))
 	ok(slot.is_menu_open(), "빈 자리 클릭 → 메뉴 열림 (Area2D input_event)")
 	var buttons: Array = slot.get_node("Menu").get_children().filter(func(n): return not n.is_queued_for_deletion())
-	ok(buttons.size() == 1 and buttons[0].text.contains("%dG" % data.build_cost), "메뉴에 건물 버튼과 비용 표시")
+	ok(buttons.size() == slot.options.size() and buttons[0].text.contains("%dG" % data.build_cost), "메뉴에 건물별 버튼과 비용 표시 (%d개)" % buttons.size())
 	await click(Vector2(320, 520))
 	ok(not slot.is_menu_open(), "다시 클릭 → 메뉴 닫힘")
 

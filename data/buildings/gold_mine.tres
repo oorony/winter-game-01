@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GoldMineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/gold_mine_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/gold_mine.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "금광"
+scene = ExtResource("2_scene")
+build_cost = 70
+upgrade_costs = Array[int]([80, 120])
+max_health = 180
+gold_per_level = Array[int]([20, 35, 55])
