@@ -42,7 +42,7 @@ func reset() -> void:
 	wave_number = 1
 	prep_time_left = 0.0
 	_set_state(State.MENU)
-	# TODO(#6): Economy가 생기면 Economy.reset()을 호출한다.
+	Economy.reset()
 
 
 ## 준비 시간이 끝나거나 '웨이브 시작' 버튼을 누르면 호출된다. PREP일 때만 동작한다.
