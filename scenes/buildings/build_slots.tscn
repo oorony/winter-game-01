@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/buildings/build_slots.gd" id="1_slots"]
 [ext_resource type="Script" path="res://scripts/data/building_data.gd" id="2_data"]
-[ext_resource type="Resource" path="res://data/buildings/placeholder.tres" id="3_placeholder"]
+[ext_resource type="Resource" path="res://data/buildings/defense_tower.tres" id="3_defense_tower"]
 [ext_resource type="PackedScene" path="res://scenes/buildings/build_slot.tscn" id="4_slot"]
 
 [node name="BuildSlots" type="Node2D"]
 script = ExtResource("1_slots")
-options = Array[ExtResource("2_data")]([ExtResource("3_placeholder")])
+options = Array[ExtResource("2_data")]([ExtResource("3_defense_tower")])
 
 [node name="RearSlot2" parent="." instance=ExtResource("4_slot")]
 position = Vector2(-320, 0)
