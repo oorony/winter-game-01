@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wave_spawner.gd" id="1_spawner"]
+[ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="2_wave"]
+[ext_resource type="Resource" path="res://data/waves/wave_01.tres" id="3_wave_01"]
+[ext_resource type="Resource" path="res://data/waves/wave_02.tres" id="4_wave_02"]
+[ext_resource type="Resource" path="res://data/waves/wave_03.tres" id="5_wave_03"]
+[ext_resource type="Resource" path="res://data/waves/wave_04.tres" id="6_wave_04"]
+[ext_resource type="Resource" path="res://data/waves/wave_05.tres" id="7_wave_05"]
+
+[node name="WaveSpawner" type="Node"]
+script = ExtResource("1_spawner")
+waves = Array[ExtResource("2_wave")]([ExtResource("3_wave_01"), ExtResource("4_wave_02"), ExtResource("5_wave_03"), ExtResource("6_wave_04"), ExtResource("7_wave_05")])

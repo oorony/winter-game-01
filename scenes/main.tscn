@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
 [ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_hero"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wave_spawner.tscn" id="4_spawner"]
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("battlefield", "hero")]
 script = ExtResource("1_main")
@@ -13,6 +14,10 @@ hero = NodePath("Hero")
 
 [node name="Hero" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_hero")]
 position = Vector2(700, 600)
+battlefield = NodePath("../Battlefield")
+
+[node name="WaveSpawner" parent="." node_paths=PackedStringArray("container", "battlefield") instance=ExtResource("4_spawner")]
+container = NodePath("../Enemies")
 battlefield = NodePath("../Battlefield")
 
 [node name="Enemies" type="Node2D" parent="."]

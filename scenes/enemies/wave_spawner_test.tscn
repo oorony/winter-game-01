@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wave_spawner_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_hero"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wave_spawner.tscn" id="4_spawner"]
+
+[node name="WaveSpawnerTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
+
+[node name="Hero" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_hero")]
+position = Vector2(700, 600)
+battlefield = NodePath("../Battlefield")
+
+[node name="WaveSpawner" parent="." node_paths=PackedStringArray("container", "battlefield") instance=ExtResource("4_spawner")]
+container = NodePath("../Enemies")
+battlefield = NodePath("../Battlefield")
+
+[node name="Enemies" type="Node2D" parent="."]
