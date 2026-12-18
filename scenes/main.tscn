@@ -1,10 +1,13 @@
 [gd_scene format=3]
 
-[node name="Main" type="Node2D"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
 
-[node name="Label" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 200.0
-offset_bottom = 80.0
-text = "Hello"
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Units" type="Node2D" parent="."]
