@@ -4,6 +4,4 @@ extends Node2D
 
 
 func _ready() -> void:
-	# TODO(#5): GameManager가 생기면 아래 줄의 주석을 푼다.
-	# GameManager.start_game()
-	pass
+	GameManager.start_game()
