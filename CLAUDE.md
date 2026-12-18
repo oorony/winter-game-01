@@ -7,6 +7,8 @@
 - 렌더러: GL Compatibility (웹 빌드 대비), 창 크기 1280x720
 - 메인 씬: `res://scenes/main.tscn`
 
+> **작업 전 [docs/architecture.md](docs/architecture.md)를 읽고 따를 것.** (autoload, 공통 시그널, Health, 그룹·레이어, 폴더 소유권, 데이터 규약)
+
 ## Godot 실행 / 에러 확인
 - 실행 파일: `C:\tools\godot\godot.exe` (콘솔 출력용: `C:\tools\godot\godot_console.exe`)
 - PATH에 없으면 전체 경로로 실행할 것.
@@ -31,7 +33,11 @@ godot --path . -e
 | `assets/art/` | 이미지, 스프라이트, 타일셋 |
 | `assets/audio/` | 효과음, BGM |
 | `ui/` | UI 씬과 스크립트 (HUD, 메뉴) |
+| `data/` | 숫자 데이터 `.tres` (체력, 비용, 웨이브 구성) |
+| `docs/` | 설계 문서 (`architecture.md`) |
 | `.github/` | 이슈/PR 템플릿 |
+
+- `scenes/`, `scripts/` 아래는 기능별 하위 폴더(`base/`, `hero/` 등)로 나누고, 폴더마다 소유자가 정해져 있다 → `docs/architecture.md` 7번
 
 ## GDScript 스타일
 - **정적 타입** 사용: `var speed: float = 200.0`, `func take_damage(amount: int) -> void:`
