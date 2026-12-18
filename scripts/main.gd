@@ -8,5 +8,4 @@ extends Node2D
 
 func _ready() -> void:
 	battlefield.set_camera_target(hero)
-	# TODO(#5): GameManager가 생기면 아래 줄의 주석을 푼다.
-	# GameManager.start_game()
+	GameManager.start_game()
