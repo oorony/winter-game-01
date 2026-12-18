@@ -14,6 +14,10 @@
 - PATH에 없으면 전체 경로로 실행할 것.
 
 ```powershell
+# 0) pull·브랜치 전환 후 먼저 실행: 리소스 임포트 + class_name 캐시 갱신
+#    (안 하면 새로 생긴 class_name을 못 찾아 "Could not find type" 가짜 에러가 남)
+godot_console --headless --path . --import
+
 # 프로젝트가 에러 없이 열리는지 확인 (코드 수정 후 항상 실행)
 godot_console --headless --path . --quit
 
