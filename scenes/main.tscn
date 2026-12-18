@@ -11,8 +11,9 @@ hero = NodePath("Hero")
 
 [node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
 
-[node name="Hero" parent="." instance=ExtResource("3_hero")]
+[node name="Hero" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_hero")]
 position = Vector2(700, 600)
+battlefield = NodePath("../Battlefield")
 
 [node name="Enemies" type="Node2D" parent="."]
 

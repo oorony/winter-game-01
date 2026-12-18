@@ -29,15 +29,20 @@ func _check_movement() -> void:
 	_check(absf(moved - _hero.data.move_speed * 0.5) < 15.0, "오른쪽으로 move_speed만큼 이동")
 	_check(_hero.facing == 1, "오른쪽을 바라봄")
 
-	_hero.global_position.x = _hero.max_x - 10.0
+	_hero.global_position.x = _hero.get_max_x() - 10.0
 	await _wait_physics(30)
-	_check(is_equal_approx(_hero.global_position.x, _hero.max_x), "오른쪽 경계에서 멈춤")
+	_check(is_equal_approx(_hero.global_position.x, _hero.get_max_x()), "오른쪽 경계에서 멈춤")
+	var original_width: int = _battlefield.width
+	_battlefield.width = 2000
+	await _wait_physics(2)
+	_check(is_equal_approx(_hero.global_position.x, 2000.0 - _hero.edge_margin), "전장 폭이 바뀌면 경계도 바뀜")
+	_battlefield.width = original_width
 	Input.action_release("move_right")
 
-	_hero.global_position.x = _hero.min_x + 10.0
+	_hero.global_position.x = _hero.get_min_x() + 10.0
 	Input.action_press("move_left")
 	await _wait_physics(30)
-	_check(is_equal_approx(_hero.global_position.x, _hero.min_x), "왼쪽 경계에서 멈춤")
+	_check(is_equal_approx(_hero.global_position.x, _hero.get_min_x()), "왼쪽 경계에서 멈춤")
 	_check(_hero.facing == -1 and _hero.visual.scale.x < 0.0, "왼쪽을 바라봄")
 	Input.action_release("move_left")
 

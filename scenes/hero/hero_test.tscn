@@ -9,5 +9,6 @@ script = ExtResource("1_test")
 
 [node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
 
-[node name="Hero" parent="." instance=ExtResource("3_hero")]
+[node name="Hero" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_hero")]
 position = Vector2(900, 600)
+battlefield = NodePath("../Battlefield")
