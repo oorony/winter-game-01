@@ -2,11 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_hero"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("battlefield", "hero")]
 script = ExtResource("1_main")
+battlefield = NodePath("Battlefield")
+hero = NodePath("Hero")
 
 [node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
+
+[node name="Hero" parent="." instance=ExtResource("3_hero")]
+position = Vector2(700, 600)
 
 [node name="Enemies" type="Node2D" parent="."]
 

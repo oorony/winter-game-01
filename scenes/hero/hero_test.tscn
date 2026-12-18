@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hero/hero_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_hero"]
+
+[node name="HeroTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
+
+[node name="Hero" parent="." instance=ExtResource("3_hero")]
+position = Vector2(900, 600)
