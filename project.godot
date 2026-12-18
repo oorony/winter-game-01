@@ -23,7 +23,15 @@ Events="*res://scripts/autoload/events.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="allies"
+2d_physics/layer_3="enemies"
+2d_physics/layer_4="build_slots"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
