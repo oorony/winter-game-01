@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hero/hero.gd" id="1_hero"]
+[ext_resource type="Resource" path="res://data/hero/hero.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3_health"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 80)
+
+[node name="Hero" type="CharacterBody2D" groups=["allies", "hero"]]
+collision_layer = 2
+script = ExtResource("1_hero")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -20.0
+offset_top = -80.0
+offset_right = 20.0
+mouse_filter = 2
+color = Color(0.3, 0.65, 1, 1)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 6.0
+offset_top = -68.0
+offset_right = 16.0
+offset_bottom = -58.0
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.2, 1)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
