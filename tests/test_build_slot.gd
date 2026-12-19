@@ -53,6 +53,7 @@ func _initialize() -> void:
 	var list: Array = slots.get_slots()
 	var bf = main.get_node("Battlefield")
 	camera = bf.camera
+	camera.target = null  # 카메라가 영웅을 따라가면 click()이 옮긴 위치가 되돌아간다
 
 	ok(list.size() == 4, "건설 자리 4개 (후방 2, 전방 2)")
 	ok(slots.global_position == bf.get_base_position(), "BuildSlots가 기지 위치로 이동")
