@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/build_slots.gd" id="1_slots"]
+[ext_resource type="Script" path="res://scripts/data/building_data.gd" id="2_data"]
+[ext_resource type="Resource" path="res://data/buildings/defense_tower.tres" id="3_defense_tower"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/build_slot.tscn" id="4_slot"]
+[ext_resource type="Resource" path="res://data/buildings/gold_mine.tres" id="5_gold_mine"]
+
+[node name="BuildSlots" type="Node2D"]
+script = ExtResource("1_slots")
+options = Array[ExtResource("2_data")]([ExtResource("3_defense_tower"), ExtResource("5_gold_mine")])
+
+[node name="RearSlot2" parent="." instance=ExtResource("4_slot")]
+position = Vector2(-320, 0)
+
+[node name="RearSlot1" parent="." instance=ExtResource("4_slot")]
+position = Vector2(-160, 0)
+
+[node name="FrontSlot1" parent="." instance=ExtResource("4_slot")]
+position = Vector2(160, 0)
+
+[node name="FrontSlot2" parent="." instance=ExtResource("4_slot")]
+position = Vector2(320, 0)
