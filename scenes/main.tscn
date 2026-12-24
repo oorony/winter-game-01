@@ -4,10 +4,13 @@
 [ext_resource type="PackedScene" path="res://scenes/base/battlefield.tscn" id="2_battlefield"]
 [ext_resource type="PackedScene" path="res://scenes/base/main_base.tscn" id="3_main_base"]
 [ext_resource type="PackedScene" path="res://scenes/buildings/build_slots.tscn" id="3_build_slots"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_hero"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="9_hud"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("battlefield", "hero")]
 script = ExtResource("1_main")
+battlefield = NodePath("Battlefield")
+hero = NodePath("Hero")
 
 [node name="Battlefield" parent="." instance=ExtResource("2_battlefield")]
 
@@ -15,6 +18,10 @@ script = ExtResource("1_main")
 battlefield = NodePath("../Battlefield")
 
 [node name="BuildSlots" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_build_slots")]
+battlefield = NodePath("../Battlefield")
+
+[node name="Hero" parent="." node_paths=PackedStringArray("battlefield") instance=ExtResource("3_hero")]
+position = Vector2(700, 600)
 battlefield = NodePath("../Battlefield")
 
 [node name="Enemies" type="Node2D" parent="."]
