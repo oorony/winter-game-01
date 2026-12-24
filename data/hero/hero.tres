@@ -6,3 +6,6 @@
 script = ExtResource("1_data")
 max_health = 100
 move_speed = 260.0
+attack_damage = 10
+attack_range = 140.0
+attack_interval = 0.6

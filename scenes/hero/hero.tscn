@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/hero/hero.gd" id="1_hero"]
 [ext_resource type="Resource" path="res://data/hero/hero.tres" id="2_data"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/combat/auto_attacker.gd" id="4_attacker"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(40, 80)
@@ -35,3 +36,11 @@ color = Color(0.1, 0.12, 0.2, 1)
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("3_health")
+
+[node name="AutoAttacker" type="Area2D" parent="."]
+position = Vector2(0, -40)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_attacker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AutoAttacker"]
